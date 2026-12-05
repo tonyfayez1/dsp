@@ -1,0 +1,356 @@
+{
+  "prototypes": {
+    "door knocking": [
+      {
+        "zcr_mean": 0.039672656111012276,
+        "crest_factor": 6.409194208949183,
+        "dominant_freq": 246.65305397727272,
+        "spectral_centroid": 912.8394309836644,
+        "high_low_ratio": 0.012764332698761099,
+        "freq_stability": 0.9028073441404812,
+        "median_ioi_sec": 0.42376417233560093,
+        "ioi_variance": 0.03669700587718081,
+        "peak_rate": 3.3558238636363638,
+        "active_ratio": 0.22077922077922077
+      },
+      {
+        "zcr_mean": 0.011788276954617464,
+        "crest_factor": 4.674165633626009,
+        "dominant_freq": 100.48828125,
+        "spectral_centroid": 453.2367571515973,
+        "high_low_ratio": 4.712567574667286e-05,
+        "freq_stability": 0.7430876807195963,
+        "median_ioi_sec": 0.2438095238095238,
+        "ioi_variance": 0.347949317246142,
+        "peak_rate": 1.2928001876172608,
+        "active_ratio": 0.09380863039399624
+      },
+      {
+        "zcr_mean": 0.013810455689124965,
+        "crest_factor": 3.851156571172629,
+        "dominant_freq": 64.599609375,
+        "spectral_centroid": 610.4138632360778,
+        "high_low_ratio": 0.001174582546316768,
+        "freq_stability": 0.6233566844662859,
+        "median_ioi_sec": 0.22639455782312926,
+        "ioi_variance": 1.9172603641943888,
+        "peak_rate": 1.3671875,
+        "active_ratio": 0.14285714285714285
+      },
+      {
+        "zcr_mean": 0.006798878285956381,
+        "crest_factor": 3.129196514370975,
+        "dominant_freq": 51.94607764175258,
+        "spectral_centroid": 435.92209016404973,
+        "high_low_ratio": 0.0002050493674171878,
+        "freq_stability": 0.7375127479384574,
+        "median_ioi_sec": 0.40634920634920635,
+        "ioi_variance": 0.7372752729344028,
+        "peak_rate": 1.3909646739130435,
+        "active_ratio": 0.12422360248447205
+      },
+      {
+        "zcr_mean": 0.037249477022741076,
+        "crest_factor": 5.072427118465175,
+        "dominant_freq": 290.0794719827586,
+        "spectral_centroid": 668.6778154718669,
+        "high_low_ratio": 0.0004677911784344504,
+        "freq_stability": 0.7499241266896696,
+        "median_ioi_sec": 0.22639455782312926,
+        "ioi_variance": 0.3660120758032184,
+        "peak_rate": 1.8404447115384615,
+        "active_ratio": 0.15242165242165243
+      },
+      {
+        "zcr_mean": 0.013349175286552977,
+        "crest_factor": 2.8628959393226374,
+        "dominant_freq": 66.90673828125,
+        "spectral_centroid": 414.62445673430307,
+        "high_low_ratio": 0.0001291801097952911,
+        "freq_stability": 0.5329048948077895,
+        "median_ioi_sec": 0.22639455782312926,
+        "ioi_variance": 3.369789336747558e-05,
+        "peak_rate": 0.946514423076923,
+        "active_ratio": 0.16117216117216118
+      }
+    ],
+    "door slam": [
+      {
+        "zcr_mean": 0.1754729288975864,
+        "crest_factor": 4.748702696767408,
+        "dominant_freq": 523.974609375,
+        "spectral_centroid": 2242.969318195916,
+        "high_low_ratio": 0.20337568773811532,
+        "freq_stability": 0.555902071030906,
+        "median_ioi_sec": 0.0,
+        "ioi_variance": 0.0,
+        "peak_rate": 10.7666015625,
+        "active_ratio": 1.0
+      },
+      {
+        "zcr_mean": 0.059931506849315065,
+        "crest_factor": 5.543579812161941,
+        "dominant_freq": 409.130859375,
+        "spectral_centroid": 1184.5198788574826,
+        "high_low_ratio": 0.01909714585332111,
+        "freq_stability": 0.4932602311459782,
+        "median_ioi_sec": 0.0,
+        "ioi_variance": 0.0,
+        "peak_rate": 10.7666015625,
+        "active_ratio": 1.0
+      },
+      {
+        "zcr_mean": 0.03776615941817332,
+        "crest_factor": 4.7414851884999045,
+        "dominant_freq": 67.49212919776119,
+        "spectral_centroid": 1190.3002880443,
+        "high_low_ratio": 0.016221986041149418,
+        "freq_stability": 0.5826222807865801,
+        "median_ioi_sec": 2.4439002267573695,
+        "ioi_variance": 0.132794973287879,
+        "peak_rate": 0.4696445610687023,
+        "active_ratio": 0.06870229007633588
+      }
+    ],
+    "footsteps": [
+      {
+        "zcr_mean": 0.06446242369366474,
+        "crest_factor": 13.663866746598277,
+        "dominant_freq": 318.8199626865672,
+        "spectral_centroid": 1400.471766773675,
+        "high_low_ratio": 0.03691463714217917,
+        "freq_stability": 0.5789493966023195,
+        "median_ioi_sec": 0.5979138321995465,
+        "ioi_variance": 0.27486158495688523,
+        "peak_rate": 1.2209548163659794,
+        "active_ratio": 0.1095360824742268
+      },
+      {
+        "zcr_mean": 0.10237629298294659,
+        "crest_factor": 13.789522522644202,
+        "dominant_freq": 941.30859375,
+        "spectral_centroid": 1440.0347067515213,
+        "high_low_ratio": 0.04800074628783273,
+        "freq_stability": 0.7062625303865735,
+        "median_ioi_sec": 1.3003174603174603,
+        "ioi_variance": 0.10085405063847998,
+        "peak_rate": 1.1561451342281879,
+        "active_ratio": 0.11409395973154363
+      },
+      {
+        "zcr_mean": 0.1035758761786159,
+        "crest_factor": 6.496553063427437,
+        "dominant_freq": 845.6676136363636,
+        "spectral_centroid": 1544.000068595743,
+        "high_low_ratio": 0.07873794448873708,
+        "freq_stability": 0.7751353999896782,
+        "median_ioi_sec": 0.5456689342403628,
+        "ioi_variance": 7.322011398364988e-05,
+        "peak_rate": 1.6564002403846154,
+        "active_ratio": 0.11923076923076924
+      }
+    ],
+    "glass breaking": [
+      {
+        "zcr_mean": 0.3375051199199017,
+        "crest_factor": 9.365611169121458,
+        "dominant_freq": 2922.506359011628,
+        "spectral_centroid": 4082.2797539789944,
+        "high_low_ratio": 1.9022595257382997,
+        "freq_stability": 0.6631077992732854,
+        "median_ioi_sec": 0.2786394557823129,
+        "ioi_variance": 2.7942077513793118,
+        "peak_rate": 0.7644924186390533,
+        "active_ratio": 0.11242603550295859
+      },
+      {
+        "zcr_mean": 0.2261499035692584,
+        "crest_factor": 14.011512538254198,
+        "dominant_freq": 3719.5945945945946,
+        "spectral_centroid": 5558.340100846449,
+        "high_low_ratio": 7.149049041921179,
+        "freq_stability": 0.6983298365556628,
+        "median_ioi_sec": 0.192,
+        "ioi_variance": 0.0847518024691358,
+        "peak_rate": 3.1702898550724643,
+        "active_ratio": 0.28019323671497587
+      },
+      {
+        "zcr_mean": 0.24016098209646594,
+        "crest_factor": 4.1436088645770255,
+        "dominant_freq": 4718.75,
+        "spectral_centroid": 5847.16478151587,
+        "high_low_ratio": 15.39183601804552,
+        "freq_stability": 0.7473743274072593,
+        "median_ioi_sec": 0.13866666666666666,
+        "ioi_variance": 0.05947733333333334,
+        "peak_rate": 3.939075630252101,
+        "active_ratio": 0.9243697478991597
+      },
+      {
+        "zcr_mean": 0.23624128815188655,
+        "crest_factor": 4.389392383703077,
+        "dominant_freq": 1953.099300986842,
+        "spectral_centroid": 2831.02772396445,
+        "high_low_ratio": 0.7399198607038824,
+        "freq_stability": 0.5965357625540678,
+        "median_ioi_sec": 0.16253968253968254,
+        "ioi_variance": 0.0003893978789130501,
+        "peak_rate": 6.264204545454546,
+        "active_ratio": 1.0
+      },
+      {
+        "zcr_mean": 0.2441482271394295,
+        "crest_factor": 7.505757258615004,
+        "dominant_freq": 3651.1363636363635,
+        "spectral_centroid": 6128.818855774688,
+        "high_low_ratio": 3.8569256940661987,
+        "freq_stability": 0.4878857188687449,
+        "median_ioi_sec": 0.144,
+        "ioi_variance": 7.822222222222227e-05,
+        "peak_rate": 7.8125,
+        "active_ratio": 0.9833333333333333
+      },
+      {
+        "zcr_mean": 0.20401144057058038,
+        "crest_factor": 8.040748750028609,
+        "dominant_freq": 4699.0234375,
+        "spectral_centroid": 4659.903666893056,
+        "high_low_ratio": 4.094705886239821,
+        "freq_stability": 0.7213200347414571,
+        "median_ioi_sec": 0.2670294784580499,
+        "ioi_variance": 0.04504565895897287,
+        "peak_rate": 2.9296875,
+        "active_ratio": 0.3673469387755102
+      },
+      {
+        "zcr_mean": 0.2400945434213536,
+        "crest_factor": 7.947563300076238,
+        "dominant_freq": 2056.0014204545455,
+        "spectral_centroid": 3062.3492801924954,
+        "high_low_ratio": 1.3445439665247534,
+        "freq_stability": 0.6985378687660765,
+        "median_ioi_sec": 0.2612244897959184,
+        "ioi_variance": 0.013167451833341046,
+        "peak_rate": 3.098302607913669,
+        "active_ratio": 0.45323741007194246
+      },
+      {
+        "zcr_mean": 0.1501512186443693,
+        "crest_factor": 9.663999131763577,
+        "dominant_freq": 489.3909801136364,
+        "spectral_centroid": 2964.6096799328043,
+        "high_low_ratio": 0.24112361773122948,
+        "freq_stability": 0.3553561418996866,
+        "median_ioi_sec": 0.16253968253968254,
+        "ioi_variance": 0.0,
+        "peak_rate": 10.133272058823529,
+        "active_ratio": 0.5882352941176471
+      }
+    ],
+    "smoke alarm": [
+      {
+        "zcr_mean": 0.20731658612564396,
+        "crest_factor": 3.3223427606697866,
+        "dominant_freq": 2299.8046875,
+        "spectral_centroid": 2385.242473889389,
+        "high_low_ratio": 173.0061432970976,
+        "freq_stability": 0.9221785278819873,
+        "median_ioi_sec": 0.0,
+        "ioi_variance": 0.0,
+        "peak_rate": 0.5859375,
+        "active_ratio": 1.0
+      },
+      {
+        "zcr_mean": 0.2783283883593207,
+        "crest_factor": 2.3682987216543925,
+        "dominant_freq": 3100.78125,
+        "spectral_centroid": 3269.5634938311673,
+        "high_low_ratio": 28447.39878136435,
+        "freq_stability": 1.0,
+        "median_ioi_sec": 0.8417233560090703,
+        "ioi_variance": 0.42277002597797336,
+        "peak_rate": 0.6133567522889115,
+        "active_ratio": 0.3652085452695829
+      },
+      {
+        "zcr_mean": 0.2801628071319852,
+        "crest_factor": 3.328137235577666,
+        "dominant_freq": 3099.919921875,
+        "spectral_centroid": 3160.1327235297513,
+        "high_low_ratio": 7536.4624130035445,
+        "freq_stability": 0.9980587909040489,
+        "median_ioi_sec": 0.8823582766439909,
+        "ioi_variance": 0.12878492397714944,
+        "peak_rate": 1.468172940340909,
+        "active_ratio": 0.553030303030303
+      },
+      {
+        "zcr_mean": 0.14462048829494437,
+        "crest_factor": 3.738526022155751,
+        "dominant_freq": 1390.18359375,
+        "spectral_centroid": 1990.2082563976085,
+        "high_low_ratio": 0.2334455414423601,
+        "freq_stability": 0.9116286905005064,
+        "median_ioi_sec": 1.0565079365079366,
+        "ioi_variance": 0.0,
+        "peak_rate": 0.1536713871543265,
+        "active_ratio": 1.0
+      },
+      {
+        "zcr_mean": 0.08114807566862361,
+        "crest_factor": 5.728324993235377,
+        "dominant_freq": 757.5380859375,
+        "spectral_centroid": 1313.5208455098796,
+        "high_low_ratio": 0.06750852003949757,
+        "freq_stability": 0.6228138585750139,
+        "median_ioi_sec": 0.4527891156462585,
+        "ioi_variance": 0.2393036412314835,
+        "peak_rate": 1.2320688394018204,
+        "active_ratio": 0.24512353706111834
+      }
+    ]
+  },
+  "feature_stats": {
+    "zcr_mean": [
+      0.14145172705856282,
+      0.10017435926073552
+    ],
+    "crest_factor": [
+      6.341462765817518,
+      3.3673432144419078
+    ],
+    "dominant_freq": [
+      1551.3918798355535,
+      1516.590624530083
+    ],
+    "spectral_centroid": [
+      2390.046883088672,
+      1708.1264487376477
+    ],
+    "high_low_ratio": [
+      1447.692231661863,
+      5705.042331541275
+    ],
+    "freq_stability": [
+      0.6961941098652845,
+      0.15942760066968586
+    ],
+    "peak_rate": [
+      3.1358046108868347,
+      3.2528671625950727
+    ],
+    "median_ioi_sec": [
+      0.4592370068027211,
+      0.5199729596126678
+    ],
+    "ioi_variance": [
+      0.3080715108883106,
+      0.6412363754488464
+    ],
+    "active_ratio": [
+      0.4471731957359221,
+      0.36252959473242297
+    ]
+  }
+}

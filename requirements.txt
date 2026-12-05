@@ -1,0 +1,2 @@
+# This project uses 100% Python Standard Library (No external packages required).
+# Add any future pip packages below if needed; run.bat installs them automatically.
