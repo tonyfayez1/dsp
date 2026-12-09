@@ -1,4 +1,4 @@
-import os, json, time, math, random, statistics, threading, wave
+import os, sys, json, time, math, random, statistics, threading, wave
 from ctypes import (
     Structure, WinDLL, byref, sizeof, addressof, create_string_buffer, POINTER,
     c_void_p as VP, c_uint16 as U16, c_uint32 as U32, c_size_t as SZ,
@@ -10,7 +10,7 @@ from time_features import extract_time_features
 from frequency_features import extract_frequency_features
 from temporal_analyzer import extract_temporal_features
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
 PROFILES, LIVE_WAV = os.path.join(BASE, "calibrated_profiles.json"), os.path.join(BASE, "live.wav")
 WEIGHTS = {
     "zcr_mean": 0.8, "crest_factor": 1.6, "dominant_freq": 2.2, "spectral_centroid": 3.0,
@@ -19,6 +19,7 @@ WEIGHTS = {
 }
 UI = dict(bg="#0F172A", card="#1E293B", dark="#0B1120", fg="#F8FAFC", muted="#94A3B8",
           accent="#38BDF8", green="#22C55E", red="#EF4444", amber="#F59E0B")
+CLASS_COLORS = ["#38BDF8", "#6366F1", "#22C55E", "#F59E0B", "#EF4444"]
 
 
 def extract_features(raw, fs):
@@ -55,7 +56,7 @@ def record_live_wav(path, sec=3, on_tick=None):
     try:
         if w.waveInPrepareHeader(hwi, byref(hdr), sizeof(hdr)): raise RuntimeError("Buffer error.")
         prep = True
-        if w.waveInAddBuffer(hwi, byref(hdr), sizeof(hdr)) or w.waveInStart(hwi): raise RuntimeError("Mic start failed.")
+        if w.waveInAddBuffer(hwi, byref(hdr), sizeof(hdr)) or w.waveInStart(hwi): raise RuntimeError("Mic error.")
         for rem in range(sec, 0, -1):
             if on_tick: on_tick(rem)
             time.sleep(1)
@@ -93,6 +94,11 @@ class SoundDecisionEngine:
         best = max(sc, key=sc.get)
         return best, sc[best], sc
 
+    def class_means(self):
+        if not self.prototypes: raise ValueError("Please run Calibrate (Train) first.")
+        return {cls: {k: statistics.mean(p[k] for p in ps if k in p) for k in WEIGHTS}
+                for cls, ps in sorted(self.prototypes.items())}
+
     def calibrate(self, train_dir):
         protos, vals, cnt = {}, {k: [] for k in WEIGHTS}, 0
         for cls, fn, path in self._wavs(train_dir):
@@ -122,14 +128,15 @@ class SoundDecisionEngine:
 
 def launch_gui():
     eng, root = SoundDecisionEngine(), tk.Tk()
-    root.title("Smart Room Sound Monitor — Pure Python DSP"); root.geometry("940x630"); root.configure(bg=UI["bg"])
+    root.title("Smart Room Sound Monitor — Pure Python DSP"); root.geometry("980x640"); root.configure(bg=UI["bg"])
     st_v = tk.StringVar(value=f"Ready • {len(eng.prototypes)} classes" if eng.prototypes else "Not calibrated")
     ev_v, sc_v, tm_v, snr_v = [tk.StringVar(value=v) for v in ("—", "—", "—", "20")]
 
     def panel(p, t, **kw):
         f = tk.Frame(p, bg=UI["card"], padx=10, pady=8); f.pack(**kw)
-        tk.Label(f, text=t, font=("Segoe UI", 8, "bold"), bg=UI["card"], fg=UI["muted"]).pack(anchor="w")
-        return f
+        lbl = tk.Label(f, text=t, font=("Segoe UI", 8, "bold"), bg=UI["card"], fg=UI["muted"])
+        lbl.pack(anchor="w")
+        return f, lbl
 
     def log(lines):
         log_box.config(state="normal"); log_box.delete("1.0", tk.END)
@@ -137,6 +144,8 @@ def launch_gui():
         log_box.config(state="disabled")
 
     def show(lbl, raw, fs, f, ev, sim, dt, sc, tag="info"):
+        left_title.config(text="AUDIO WAVEFORM (TIME DOMAIN)")
+        right_title.config(text="CLASS SIMILARITY SCORES")
         ev_v.set(ev.upper()); sc_v.set(f"{sim}%"); tm_v.set(f"{dt:.3f} s"); st_v.set(f"{lbl} ({fs} Hz)")
         root.update_idletasks()
         wave_c.delete("all"); w, h = wave_c.winfo_width() or 500, wave_c.winfo_height() or 140
@@ -162,6 +171,57 @@ def launch_gui():
             except Exception as e: messagebox.showerror("Error", str(e))
         return run
 
+    @safe
+
+    def on_plots():
+        means = eng.class_means()
+        classes = list(means.keys())
+        left_title.config(text="MULTI-DOMAIN FEATURE COMPARISON ACROSS CLASSES (NORMALIZED)")
+        right_title.config(text="SPECTRAL CENTROID BY CLASS (HZ)")
+        ev_v.set(f"{len(classes)} CLASSES"); sc_v.set("3 DOMAINS"); tm_v.set("10 FEATURES")
+        st_v.set("Class Feature Separation Plots (Time • Frequency • Temporal)")
+        root.update_idletasks()
+
+        wave_c.delete("all")
+        w, h = wave_c.winfo_width() or 540, wave_c.winfo_height() or 160
+        for i, cls in enumerate(classes):
+            lx = 12 + i * max(95, (w - 20) // max(1, len(classes)))
+            wave_c.create_rectangle(lx, 8, lx + 10, 18, fill=CLASS_COLORS[i % len(CLASS_COLORS)], outline="")
+            wave_c.create_text(lx + 14, 13, text=cls.title(), anchor="w", fill=UI["fg"], font=("Segoe UI", 8, "bold"))
+
+        feats_plot = [("Crest (Time)", "crest_factor"), ("ZCR (Time)", "zcr_mean"),
+                      ("Centroid (Freq)", "spectral_centroid"), ("Stability (Freq)", "freq_stability"),
+                      ("Peak Rate (Temp)", "peak_rate"), ("Active % (Temp)", "active_ratio")]
+        gw = (w - 24) / len(feats_plot)
+        bw_sub = max(5, int((gw - 12) / max(1, len(classes))))
+        base_y, max_bh = h - 22, max(30, h - 52)
+        wave_c.create_line(10, base_y, w - 10, base_y, fill="#334155")
+        for g_idx, (flbl, fkey) in enumerate(feats_plot):
+            gx = 14 + g_idx * gw
+            mx_v = max((means[c][fkey] for c in classes), default=1.0) or 1.0
+            for c_idx, cls in enumerate(classes):
+                bh = max(3, int(max_bh * (means[cls][fkey] / mx_v)))
+                x0 = gx + c_idx * bw_sub
+                wave_c.create_rectangle(x0, base_y - bh, x0 + bw_sub - 1, base_y, fill=CLASS_COLORS[c_idx % len(CLASS_COLORS)], outline="")
+            wave_c.create_text(gx + (len(classes) * bw_sub) / 2, base_y + 11, text=flbl, fill=UI["muted"], font=("Segoe UI", 8))
+
+        bar_c.delete("all")
+        bw = bar_c.winfo_width() or 330
+        max_sc = max((means[c]["spectral_centroid"] for c in classes), default=1.0) or 1.0
+        for i, cls in enumerate(classes):
+            val = means[cls]["spectral_centroid"]
+            y, bx, mw = 12 + i * 28, 118, max(20, bw - 188)
+            bar_c.create_text(6, y + 8, text=cls.title(), anchor="w", fill=UI["fg"], font=("Segoe UI", 9, "bold"))
+            bar_c.create_rectangle(bx, y, bx + mw, y + 16, fill=UI["dark"], outline="")
+            bar_c.create_rectangle(bx, y, bx + max(4, int(mw * val / max_sc)), y + 16, fill=CLASS_COLORS[i % len(CLASS_COLORS)], outline="")
+            bar_c.create_text(bw - 8, y + 8, text=f"{val:.0f} Hz", anchor="e", fill=UI["fg"], font=("Segoe UI", 9))
+
+        log([("=== CLASS-LEVEL MEAN FEATURE COMPARISON (TIME / FREQUENCY / TEMPORAL) ===", "info")] + [
+            (f"{c.title():<16} | Crest: {means[c]['crest_factor']:>5.2f} | ZCR: {means[c]['zcr_mean']:.3f} | "
+             f"Centroid: {means[c]['spectral_centroid']:>6.1f} Hz | DomFreq: {means[c]['dominant_freq']:>6.1f} Hz | "
+             f"PeakRate: {means[c]['peak_rate']:>5.2f}/s | Active: {means[c]['active_ratio']*100:>4.1f}%", "pass")
+            for c in classes
+        ])
     @safe
     def on_file():
         if not (p := filedialog.askopenfilename(filetypes=[("WAV Audio", "*.wav")])): return
@@ -209,23 +269,23 @@ def launch_gui():
     ctrl = tk.Frame(root, bg=UI["card"], padx=10, pady=8); ctrl.pack(fill="x", padx=20, pady=4)
     for txt, cmd, col in [("Select WAV File", on_file, "#0284C7"), ("Calibrate (Train)", on_cal, "#475569"),
                           ("Test Clean", on_test(False), "#16A34A"), ("Test With Noise", on_test(True), "#D97706"),
-                          ("Live Sound (3s)", on_live, "#DC2626")]:
-        live_btn = tk.Button(ctrl, text=txt, command=cmd, bg=col, fg=UI["fg"], relief="flat", font=("Segoe UI", 9, "bold"), padx=11, pady=5, cursor="hand2")
-        live_btn.pack(side="left", padx=4)
+                          ("Feature Plots", on_plots, "#6366F1"), ("Live Sound (3s)", on_live, "#DC2626")]:
+        live_btn = tk.Button(ctrl, text=txt, command=cmd, bg=col, fg=UI["fg"], relief="flat", font=("Segoe UI", 9, "bold"), padx=10, pady=5, cursor="hand2")
+        live_btn.pack(side="left", padx=3)
     ttk.Combobox(ctrl, textvariable=snr_v, values=["10", "15", "20", "30"], width=4, state="readonly").pack(side="right", padx=(4, 2))
     tk.Label(ctrl, text="SNR (dB):", bg=UI["card"], fg=UI["muted"], font=("Segoe UI", 9)).pack(side="right")
 
     cards = tk.Frame(root, bg=UI["bg"]); cards.pack(fill="x", padx=20, pady=6)
     for title, var, col in [("DETECTED EVENT / RESULT", ev_v, UI["green"]), ("SIMILARITY / MATCH", sc_v, UI["accent"]), ("PROCESSING TIME", tm_v, UI["amber"])]:
-        tk.Label(panel(cards, title, side="left", fill="both", expand=True, padx=4), textvariable=var, font=("Segoe UI", 15, "bold"), bg=UI["card"], fg=col).pack(anchor="w", pady=(3, 0))
+        tk.Label(panel(cards, title, side="left", fill="both", expand=True, padx=4)[0], textvariable=var, font=("Segoe UI", 15, "bold"), bg=UI["card"], fg=col).pack(anchor="w", pady=(3, 0))
 
     vis = tk.Frame(root, bg=UI["bg"]); vis.pack(fill="both", expand=True, padx=20, pady=4)
-    wave_c = tk.Canvas(panel(vis, "AUDIO WAVEFORM (TIME DOMAIN)", side="left", fill="both", expand=True, padx=(0, 6)), bg=UI["dark"], height=140, highlightthickness=0)
-    wave_c.pack(fill="both", expand=True, pady=(6, 0))
-    rc = panel(vis, "CLASS SIMILARITY SCORES", side="right", fill="both", padx=(6, 0)); rc.config(width=340); rc.pack_propagate(False)
-    bar_c = tk.Canvas(rc, bg=UI["card"], height=140, highlightthickness=0); bar_c.pack(fill="both", expand=True, pady=(6, 0))
+    lf, left_title = panel(vis, "AUDIO WAVEFORM (TIME DOMAIN)", side="left", fill="both", expand=True, padx=(0, 6))
+    wave_c = tk.Canvas(lf, bg=UI["dark"], height=150, highlightthickness=0); wave_c.pack(fill="both", expand=True, pady=(6, 0))
+    rc, right_title = panel(vis, "CLASS SIMILARITY SCORES", side="right", fill="both", padx=(6, 0)); rc.config(width=340); rc.pack_propagate(False)
+    bar_c = tk.Canvas(rc, bg=UI["card"], height=150, highlightthickness=0); bar_c.pack(fill="both", expand=True, pady=(6, 0))
 
-    log_box = tk.Text(panel(root, "ANALYSIS & EVALUATION REPORT", fill="both", expand=True, padx=20, pady=(4, 14)), bg=UI["dark"], fg=UI["fg"], font=("Consolas", 9), height=8, relief="flat", state="disabled", padx=8, pady=6)
+    log_box = tk.Text(panel(root, "ANALYSIS & EVALUATION REPORT", fill="both", expand=True, padx=20, pady=(4, 14))[0], bg=UI["dark"], fg=UI["fg"], font=("Consolas", 9), height=8, relief="flat", state="disabled", padx=8, pady=6)
     log_box.pack(fill="both", expand=True, pady=(6, 0))
     for tag, col in [("pass", UI["green"]), ("fail", UI["red"]), ("info", UI["accent"]), ("muted", UI["muted"])]:
         log_box.tag_config(tag, foreground=col)
