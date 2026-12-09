@@ -80,10 +80,10 @@ Evaluated on **34 standardized 16-bit PCM WAV files** (25 training prototypes / 
 | Team Member | Student ID | Written Module & Responsibilities |
 | :--- | :---: | :--- |
 | انطونيوس فايز سلوانس | 2023170110 | `main_monitor.py` — Z-Score k-NN engine, AWGN simulation, Tkinter GUI, Live Mic (`winmm`), & `.exe` build |
-| يوسف اشرف بنياس | 20241700999 | `preprocessing.py` — Multi-bit PCM WAV decoder, DC removal, normalization, 3-pt FIR filter, & Hamming framing |
-| حبيبه محمد متولي سليمان | 20241700242 | `time_features.py` — Energy-based activity detection, active RMS, Zero-Crossing Rate (ZCR), & active Crest Factor |
-| حبيبة شريف عبد المنعم | 20241701053 | `frequency_features.py` — From-scratch iterative Radix-2 FFT, Spectral Centroid, Dominant Freq, & Frequency Stability |
-| بيشوي عماد جمال جاد | 20241700196 | `temporal_analyzer.py` — Smoothed energy envelope, peak detection (120ms refractory gap + hysteresis), IOI, & Peak Rate |
+| حبيبه محمد متولي سليمان | 20241700242 | `preprocessing.py` — Multi-bit PCM WAV decoder, DC removal, normalization, 3-pt FIR filter, & Hamming framing |
+| حبيبة شريف عبد المنعم | 20241701053 | `time_features.py` — Energy-based activity detection, active RMS, Zero-Crossing Rate (ZCR), & active Crest Factor |
+| يوسف اشرف بنياس | 20241700999 | `frequency_features.py` — From-scratch iterative Radix-2 FFT, Spectral Centroid, Dominant Freq, & Frequency Stability |
+| بيشوي عماد جمال جاد | 20241700196 | `temporal_analyzer.py` — Smoothed energy envelope, peak detection (120ms refractory gap + hysteresis), IOI, & Peak Rate ||
 
 **Supervisor:** Dr. Mervat El-Qutt (د. ميرفت القط)  
 **Institution:** Faculty of Computer and Information Sciences, Ain Shams University
