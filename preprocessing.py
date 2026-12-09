@@ -1,3 +1,4 @@
+﻿#Author: Habiba Mohammed Metwally (20241700242 - signal preprocessing module
 import wave
 import struct
 import math
