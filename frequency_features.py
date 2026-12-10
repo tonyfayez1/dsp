@@ -1,3 +1,6 @@
+﻿# Author: Youssef Ashraf Banias (20241700999) - Radix-2 FFT & Spectral Features
+# Author: Youssef Ashraf Banias (20241700999) - Radix-2 FFT & Spectral Features
+# Author: Youssef Ashraf Banias (20241700999) - Radix-2 FFT & Spectral Features
 import math
 
 
