@@ -1,3 +1,4 @@
+﻿# Author: Bishoy Emad Gamal (20241700196) - Temporal Rhythm & Peak Analyzer
 import statistics
 
 
