@@ -1,4 +1,5 @@
 # Smart Room Sound Monitor (Pure Python DSP)
+> **Quick Run (No Python Required):** Download the standalone Windows executable package (`SmartRoomMonitor.exe` + `calibrated_profiles.json` + sample datasets) directly from the **[Releases](https://github.com/tonyfayez1/dsp/releases)** section.
 
 An automated indoor acoustic event classification system built **100% in Pure Python** using only the Python Standard Library (zero external DSP or machine-learning libraries such as NumPy, SciPy, Librosa, PyAudio, or scikit-learn).
 
